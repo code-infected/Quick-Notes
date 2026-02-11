@@ -107,6 +107,98 @@ Returns `204 No Content` on success.
 
 ---
 
+## Using Postman
+
+### 1. Health Check
+
+- **Method**: `GET`
+- **URL**:
+
+  ```
+  http://localhost:3000/health
+  ```
+
+- **Expected**: `200`
+
+### 2. Login
+
+- **Method**: `POST`
+- **URL**:
+
+  ```
+  http://localhost:3000/auth/mock-login
+  ```
+
+- **Body** → raw → JSON:
+
+  ```json
+  { "userId": "alice" }
+  ```
+
+- **Expected**: `200`. Copy the `token` from the response.
+
+### 3. Create a Note
+
+- **Method**: `POST`
+- **URL**:
+
+  ```
+  http://localhost:3000/notes
+  ```
+
+- **Authorization** → Bearer Token → paste your token
+- **Body** → raw → JSON:
+
+  ```json
+  { "title": "Shopping list", "body": "Milk, eggs" }
+  ```
+
+- **Expected**: `201`. Note the `id` in the response.
+
+### 4. List Notes
+
+- **Method**: `GET`
+- **URL**:
+
+  ```
+  http://localhost:3000/notes
+  ```
+
+- **Authorization** → Bearer Token → paste your token
+- **Expected**: `200`
+
+### 5. Update a Note
+
+- **Method**: `PATCH`
+- **URL**:
+
+  ```
+  http://localhost:3000/notes/<note_id>
+  ```
+
+- **Authorization** → Bearer Token → paste your token
+- **Body** → raw → JSON:
+
+  ```json
+  { "title": "Grocery list", "body": "Milk, eggs, bread" }
+  ```
+
+- **Expected**: `200` with `updatedAt` field
+
+### 6. Delete a Note
+
+- **Method**: `DELETE`
+- **URL**:
+
+  ```
+  http://localhost:3000/notes/<note_id>
+  ```
+
+- **Authorization** → Bearer Token → paste your token
+- **Expected**: `204 No Content`
+
+---
+
 ## Error Handling
 
 All errors return JSON with an `error` field and the appropriate HTTP status:
